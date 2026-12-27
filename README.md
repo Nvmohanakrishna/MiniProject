@@ -1,6 +1,6 @@
 # Intelligent Drug Repurposing Using Knowledge Graphs, Graph Neural Networks, and Explainable Artificial Intelligence
 
-A B.Tech final-year research project that predicts potential new therapeutic uses (repurposing candidates) for existing drugs by combining the **PrimeKG** biomedical knowledge graph, classical machine learning classifiers, a **Relational Graph Convolutional Network (R-GCN)**, **Explainable AI (XAI)** with real counterfactual feature-perturbation analysis, and an interactive **8-step web dashboard** alongside a **Streamlit** training/report dashboard.
+A B.Tech third-year research project that predicts potential new therapeutic uses (repurposing candidates) for existing drugs by combining the **PrimeKG** biomedical knowledge graph, classical machine learning classifiers, a **Relational Graph Convolutional Network (R-GCN)**, **Explainable AI (XAI)** with real counterfactual feature-perturbation analysis, and an interactive **8-step web dashboard** alongside a **Streamlit** training/report dashboard.
 
 > **Research Disclaimer:** All predictions, rankings, and safety summaries produced by this project are **computational research outputs only** — they are **not** confirmed medical diagnoses, prescriptions, or clinical treatment recommendations. Exact `mg` dosages are intentionally not fabricated; always consult a licensed doctor or pharmacist.
 
@@ -221,7 +221,7 @@ Held-out test set metrics directly from [`results/automatic_ml_comparison.csv`](
 
 ## Installation Instructions
 ```powershell
-git clone https://github.com/24010662/MiniProject.git
+git clone https://github.com/Nvmohanakrishna/MiniProject.git
 cd MiniProject
 python -m venv .venv
 .venv\Scripts\Activate.ps1
