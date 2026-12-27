@@ -1,0 +1,47 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables, secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# IDE & editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary & scratch outputs
+*.tmp
+*.bak
+*.log.tmp
+scratch/
+
+# Large raw PrimeKG CSV files exceeding GitHub's 100 MB per-file limit
+# (Retained locally; see DATA/README.md for official download instructions.)
+DATA/kg.csv
+DATA/kg_raw.csv
+DATA/kg_giant.csv
+DATA/kg_grouped.csv
+DATA/edges.csv
+DATA/disease_features.csv

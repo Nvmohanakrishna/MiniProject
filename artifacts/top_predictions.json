@@ -1,0 +1,456 @@
+[
+  {
+    "rank": 1,
+    "drug_index": 14941,
+    "drug_name": "Amcinonide",
+    "disease_index": 33651,
+    "disease_name": "seborrheic dermatitis",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "NR3C1",
+      "ANXA1",
+      "CYP3A4",
+      "CYP3A5"
+    ],
+    "biological_pathways": [
+      "G alpha (q) signalling events"
+    ]
+  },
+  {
+    "rank": 2,
+    "drug_index": 20302,
+    "drug_name": "Potassium Iodide",
+    "disease_index": 37888,
+    "disease_name": "allergic rhinitis",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "Medium",
+    "target_proteins": [
+      "Unavailable in KG"
+    ],
+    "biological_pathways": [
+      "Unavailable in KG"
+    ]
+  },
+  {
+    "rank": 3,
+    "drug_index": 14628,
+    "drug_name": "Tioguanine",
+    "disease_index": 83854,
+    "disease_name": "acute myeloid leukemia and myelodysplastic syndromes related to topoisomerase type 2 inhibitor",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "ABCC4",
+      "HPRT1"
+    ],
+    "biological_pathways": [
+      "Platelet degranulation "
+    ]
+  },
+  {
+    "rank": 4,
+    "drug_index": 15839,
+    "drug_name": "Dexrabeprazole",
+    "disease_index": 32875,
+    "disease_name": "Zollinger-Ellison syndrome",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "Medium",
+    "target_proteins": [
+      "CYP2C19"
+    ],
+    "biological_pathways": [
+      "Xenobiotics",
+      "CYP2E1 reactions"
+    ]
+  },
+  {
+    "rank": 5,
+    "drug_index": 14028,
+    "drug_name": "Hydrocortisone",
+    "disease_index": 36129,
+    "disease_name": "atopic eczema",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "NR3C1",
+      "CYP2C8",
+      "SERPINA6",
+      "ANXA1"
+    ],
+    "biological_pathways": [
+      "Circadian Clock",
+      "G alpha (i) signalling events"
+    ]
+  },
+  {
+    "rank": 6,
+    "drug_index": 14806,
+    "drug_name": "Entacapone",
+    "disease_index": 28801,
+    "disease_name": "juvenile onset Parkinson disease 19A",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "CYP2D6"
+    ],
+    "biological_pathways": [
+      "Xenobiotics",
+      "Fatty acids"
+    ]
+  },
+  {
+    "rank": 7,
+    "drug_index": 16589,
+    "drug_name": "Alteplase",
+    "disease_index": 37180,
+    "disease_name": "myocardial infarction (disease)",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "PLAUR",
+      "PLG",
+      "FGA",
+      "SERPINE1"
+    ],
+    "biological_pathways": [
+      "Degradation of the extracellular matrix",
+      "MyD88:MAL(TIRAP) cascade initiated on plasma membrane"
+    ]
+  },
+  {
+    "rank": 8,
+    "drug_index": 14791,
+    "drug_name": "Mitoxantrone",
+    "disease_index": 83858,
+    "disease_name": "acute myeloid leukemia with t(6;9)(p23;q34)",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "ABCG2",
+      "ABCC1",
+      "ABCB1",
+      "TOP2A"
+    ],
+    "biological_pathways": [
+      "Cytoprotection by HMOX1",
+      "Transcription of E2F targets under negative control by DREAM complex"
+    ]
+  },
+  {
+    "rank": 9,
+    "drug_index": 15739,
+    "drug_name": "Ivosidenib",
+    "disease_index": 83858,
+    "disease_name": "acute myeloid leukemia with t(6;9)(p23;q34)",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "IDH1"
+    ],
+    "biological_pathways": [
+      "Peroxisomal protein import",
+      "Neutrophil degranulation"
+    ]
+  },
+  {
+    "rank": 10,
+    "drug_index": 17232,
+    "drug_name": "Triprolidine",
+    "disease_index": 33683,
+    "disease_name": "urticaria (disease)",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "Medium",
+    "target_proteins": [
+      "HRH1"
+    ],
+    "biological_pathways": [
+      "G alpha (q) signalling events",
+      "Histamine receptors"
+    ]
+  },
+  {
+    "rank": 11,
+    "drug_index": 20212,
+    "drug_name": "Melphalan",
+    "disease_index": 37466,
+    "disease_name": "ovarian small cell carcinoma",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "SLC7A5",
+      "SLC22A3"
+    ],
+    "biological_pathways": [
+      "Basigin interactions"
+    ]
+  },
+  {
+    "rank": 12,
+    "drug_index": 14024,
+    "drug_name": "Prednisone",
+    "disease_index": 84156,
+    "disease_name": "plasmablastic lymphoma",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "ABCB1"
+    ],
+    "biological_pathways": [
+      "ABC-family proteins mediated transport",
+      "Circadian Clock"
+    ]
+  },
+  {
+    "rank": 13,
+    "drug_index": 15159,
+    "drug_name": "Lisdexamfetamine",
+    "disease_index": 84036,
+    "disease_name": "attention deficit hyperactivity disorder, inattentive type",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "SLC15A1",
+      "TAAR1",
+      "CYP2D6"
+    ],
+    "biological_pathways": [
+      "G alpha (s) signalling events",
+      "ADORA2B mediated anti-inflammatory cytokines production"
+    ]
+  },
+  {
+    "rank": 14,
+    "drug_index": 15003,
+    "drug_name": "Cortisone acetate",
+    "disease_index": 35970,
+    "disease_name": "lymphoma",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "NR3C1",
+      "CYP3A4",
+      "CYP3A5"
+    ],
+    "biological_pathways": [
+      "Xenobiotics",
+      "Circadian Clock"
+    ]
+  },
+  {
+    "rank": 15,
+    "drug_index": 14042,
+    "drug_name": "Hydrocortisone acetate",
+    "disease_index": 83783,
+    "disease_name": "enterobiasis",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "Medium",
+    "target_proteins": [
+      "NR3C1",
+      "CYP2C8",
+      "SERPINA6",
+      "ANXA1"
+    ],
+    "biological_pathways": [
+      "Endogenous sterols",
+      "Xenobiotics"
+    ]
+  },
+  {
+    "rank": 16,
+    "drug_index": 15412,
+    "drug_name": "Histamine",
+    "disease_index": 37714,
+    "disease_name": "unclassified acute myeloid leukemia",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "SLC22A5",
+      "SLC22A2",
+      "HRH1",
+      "SLC18A2"
+    ],
+    "biological_pathways": [
+      "G alpha (q) signalling events",
+      "G alpha (i) signalling events"
+    ]
+  },
+  {
+    "rank": 17,
+    "drug_index": 15036,
+    "drug_name": "Olaparib",
+    "disease_index": 39603,
+    "disease_name": "malignant sex cord stromal tumor of ovary",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "PARP1",
+      "PARP2",
+      "ABCG2",
+      "ABCB1"
+    ],
+    "biological_pathways": [
+      "SUMOylation of DNA damage response and repair proteins",
+      "HDR through MMEJ (alt-NHEJ)"
+    ]
+  },
+  {
+    "rank": 18,
+    "drug_index": 20434,
+    "drug_name": "Altretamine",
+    "disease_index": 36794,
+    "disease_name": "ovarian adenocarcinoma",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "Medium",
+    "target_proteins": [
+      "Unavailable in KG"
+    ],
+    "biological_pathways": [
+      "Unavailable in KG"
+    ]
+  },
+  {
+    "rank": 19,
+    "drug_index": 14463,
+    "drug_name": "Gilteritinib",
+    "disease_index": 38274,
+    "disease_name": "inherited acute myeloid leukemia",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "FLT3"
+    ],
+    "biological_pathways": [
+      "PI3K Cascade",
+      "PIP3 activates AKT signaling"
+    ]
+  },
+  {
+    "rank": 20,
+    "drug_index": 14612,
+    "drug_name": "Trabectedin",
+    "disease_index": 83818,
+    "disease_name": "primary non-gestational choriocarcinoma of ovary",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "CYP2C9",
+      "CYP2E1",
+      "CYP3A4",
+      "PTGS1"
+    ],
+    "biological_pathways": [
+      "Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET)",
+      "Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE)"
+    ]
+  },
+  {
+    "rank": 21,
+    "drug_index": 17524,
+    "drug_name": "Carmustine",
+    "disease_index": 36988,
+    "disease_name": "juvenile pilocytic astrocytoma",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "GSR"
+    ],
+    "biological_pathways": [
+      "TP53 Regulates Metabolic Genes",
+      "Detoxification of Reactive Oxygen Species"
+    ]
+  },
+  {
+    "rank": 22,
+    "drug_index": 15154,
+    "drug_name": "Lomustine",
+    "disease_index": 83792,
+    "disease_name": "obsolete Hodgkin's granuloma",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "Medium",
+    "target_proteins": [
+      "STMN4",
+      "CYP3A4",
+      "CYP2D6"
+    ],
+    "biological_pathways": [
+      "Xenobiotics",
+      "Aflatoxin activation and detoxification"
+    ]
+  },
+  {
+    "rank": 23,
+    "drug_index": 14042,
+    "drug_name": "Hydrocortisone acetate",
+    "disease_index": 33452,
+    "disease_name": "granulomatous slack skin disease",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "NR3C1",
+      "CYP2C8",
+      "SERPINA6",
+      "ANXA1"
+    ],
+    "biological_pathways": [
+      "Interleukin-4 and Interleukin-13 signaling"
+    ]
+  },
+  {
+    "rank": 24,
+    "drug_index": 14042,
+    "drug_name": "Hydrocortisone acetate",
+    "disease_index": 28158,
+    "disease_name": "inflammatory bowel disease",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "ABCB1"
+    ],
+    "biological_pathways": [
+      "Endogenous sterols",
+      "ABC-family proteins mediated transport"
+    ]
+  },
+  {
+    "rank": 25,
+    "drug_index": 15263,
+    "drug_name": "Enasidenib",
+    "disease_index": 83853,
+    "disease_name": "acute myeloblastic leukemia without maturation",
+    "probability": 1.0,
+    "ground_truth_label": 1,
+    "evidence_level": "High",
+    "target_proteins": [
+      "IDH2"
+    ],
+    "biological_pathways": [
+      "Transcriptional activation of mitochondrial biogenesis",
+      "PPARA activates gene expression"
+    ]
+  }
+]

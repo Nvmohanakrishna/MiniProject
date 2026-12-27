@@ -1,0 +1,329 @@
+
+====================================================
+AUTOMATIC MACHINE LEARNING TRAINING STARTED
+====================================================
+Project: Intelligent Drug Repurposing
+Start Date: 17-12-2026
+Start Time: 09:04:13 PM IST
+Dataset Root: DATA/
+Total CSV Files Found: 10
+Total Dataset Size: 4.177 GB
+====================================================
+[21:04:13 IST] Dataset 1/10: disease_features.csv
+[21:04:13 IST] Dataset inspection started.
+[21:04:14 IST] Dataset inspection completed.
+[21:04:14 IST] Rows: 44133
+[21:04:14 IST] Columns: 18
+[21:04:14 IST] Dataset 2/10: drug_features.csv
+[21:04:14 IST] Dataset inspection started.
+[21:04:14 IST] Dataset inspection completed.
+[21:04:14 IST] Rows: 7957
+[21:04:14 IST] Columns: 18
+[21:04:14 IST] Dataset 3/10: edges.csv
+[21:04:14 IST] Dataset inspection started.
+[21:04:25 IST] Dataset inspection completed.
+[21:04:25 IST] Rows: 8100498
+[21:04:25 IST] Columns: 4
+[21:04:25 IST] Dataset 4/10: kg.csv
+[21:04:25 IST] Dataset inspection started.
+[21:04:41 IST] Dataset inspection completed.
+[21:04:41 IST] Rows: 8100498
+[21:04:41 IST] Columns: 12
+[21:04:41 IST] Dataset 5/10: kg_giant.csv
+[21:04:41 IST] Dataset inspection started.
+[21:04:52 IST] Dataset inspection completed.
+[21:04:52 IST] Rows: 8196862
+[21:04:52 IST] Columns: 10
+[21:04:52 IST] Dataset 6/10: kg_grouped.csv
+[21:04:52 IST] Dataset inspection started.
+[21:05:04 IST] Dataset inspection completed.
+[21:05:04 IST] Rows: 8100498
+[21:05:04 IST] Columns: 10
+[21:05:04 IST] Dataset 7/10: kg_grouped_diseases.csv
+[21:05:04 IST] Dataset inspection started.
+[21:05:04 IST] Dataset inspection completed.
+[21:05:04 IST] Rows: 22205
+[21:05:04 IST] Columns: 6
+[21:05:04 IST] Dataset 8/10: kg_grouped_diseases_bert_map.csv
+[21:05:04 IST] Dataset inspection started.
+[21:05:04 IST] Dataset inspection completed.
+[21:05:04 IST] Rows: 6392
+[21:05:04 IST] Columns: 7
+[21:05:04 IST] Dataset 9/10: kg_raw.csv
+[21:05:04 IST] Dataset inspection started.
+[21:05:15 IST] Dataset inspection completed.
+[21:05:15 IST] Rows: 8197026
+[21:05:15 IST] Columns: 10
+[21:05:15 IST] Dataset 10/10: nodes.csv
+[21:05:15 IST] Dataset inspection started.
+[21:05:15 IST] Dataset inspection completed.
+[21:05:15 IST] Rows: 129375
+[21:05:15 IST] Columns: 5
+[21:05:15 IST] Suitability analysis complete: PrimeKG Drug-Disease Link Prediction (nodes.csv + edges.csv + drug_features.csv + disease_features.csv) (ML=0, Graph=2, Features=2, Redundant=4).
+[21:05:15 IST] Generated 3 reusable ML artifacts in generated_ml/.
+[21:05:15 IST] Preprocessing started for nodes.csv (Suitable for graph construction).
+[21:05:16 IST] Preprocessing completed for nodes.csv.
+[21:05:16 IST] Processing duration: 0.34 seconds.
+[21:05:16 IST] Dataset role: Used for graph construction (retained 129,375/129,375 canonical nodes).
+[21:05:16 IST] Preprocessing started for disease_features.csv (Suitable for feature engineering).
+[21:05:16 IST] Preprocessing completed for disease_features.csv.
+[21:05:16 IST] Processing duration: 0.47 seconds.
+[21:05:16 IST] Dataset role: Used for feature engineering & metadata display (aggregated 44,133 rows into 17,080 unique disease node_index entries).
+[21:05:16 IST] Preprocessing started for drug_features.csv (Suitable for feature engineering).
+[21:05:16 IST] Preprocessing completed for drug_features.csv.
+[21:05:16 IST] Processing duration: 0.14 seconds.
+[21:05:16 IST] Dataset role: Used for feature engineering (7,957 drugs; parsed numeric MW/TPSA/cLogP; removed leakage-prone free-text indication column from ML matrix).
+[21:05:16 IST] Preprocessing started for edges.csv (Suitable for graph construction).
+[21:05:19 IST] Preprocessing completed for edges.csv.
+[21:05:19 IST] Processing duration: 2.23 seconds.
+[21:05:19 IST] Dataset role: Used for graph construction & link-prediction labels; checked 8,100,498 edges (0 invalid), extracted 9,388 unique (drug, disease) indication pairs.
+[21:05:19 IST] Preprocessing started for kg.csv (Duplicate or redundant dataset).
+[21:05:19 IST] Preprocessing completed for kg.csv.
+[21:05:19 IST] Processing duration: 0.00 seconds.
+[21:05:19 IST] Dataset role: Duplicate/redundant full-graph export; skipped preprocessing (covered by nodes.csv + edges.csv).
+[21:05:19 IST] Preprocessing started for kg_giant.csv (Duplicate or redundant dataset).
+[21:05:19 IST] Preprocessing completed for kg_giant.csv.
+[21:05:19 IST] Processing duration: 0.00 seconds.
+[21:05:19 IST] Dataset role: Duplicate/redundant full-graph export; skipped preprocessing (covered by nodes.csv + edges.csv).
+[21:05:19 IST] Preprocessing started for kg_grouped.csv (Duplicate or redundant dataset).
+[21:05:19 IST] Preprocessing completed for kg_grouped.csv.
+[21:05:19 IST] Processing duration: 0.00 seconds.
+[21:05:19 IST] Dataset role: Duplicate/redundant full-graph export; skipped preprocessing (covered by nodes.csv + edges.csv).
+[21:05:19 IST] Preprocessing started for kg_grouped_diseases.csv (Supporting or reference data).
+[21:05:19 IST] Preprocessing completed for kg_grouped_diseases.csv.
+[21:05:19 IST] Processing duration: 0.00 seconds.
+[21:05:19 IST] Dataset role: Supporting reference table; retained for lookup only (no ML model trained on this file).
+[21:05:19 IST] Preprocessing started for kg_grouped_diseases_bert_map.csv (Supporting or reference data).
+[21:05:19 IST] Preprocessing completed for kg_grouped_diseases_bert_map.csv.
+[21:05:19 IST] Processing duration: 0.00 seconds.
+[21:05:19 IST] Dataset role: Supporting reference table; retained for lookup only (no ML model trained on this file).
+[21:05:19 IST] Preprocessing started for kg_raw.csv (Duplicate or redundant dataset).
+[21:05:19 IST] Preprocessing completed for kg_raw.csv.
+[21:05:19 IST] Processing duration: 0.00 seconds.
+[21:05:19 IST] Dataset role: Duplicate/redundant full-graph export; skipped preprocessing (covered by nodes.csv + edges.csv).
+[21:05:19 IST] Feature engineering started on PrimeKG combined graph.
+[21:05:27 IST] Feature engineering completed in 8.71 seconds (train=13143, val=2816, test=2817, features=25).
+[21:05:27 IST] LogisticRegression training started.
+[21:05:28 IST] LogisticRegression training completed.
+Training duration: 0.16 seconds
+Dataset: PrimeKG Combined Drug-Disease Link Prediction | Train: 13143 | Val: 2816 | Test: 2817 | Features: 25
+Validation -> Acc: 0.8725, F1: 0.8643, ROC-AUC: 0.9335, PR-AUC: 0.9481
+Test       -> Acc: 0.8672, F1: 0.8568, ROC-AUC: 0.9280, PR-AUC: 0.9442
+[21:05:28 IST] RandomForest training started.
+[21:05:29 IST] RandomForest training completed.
+Training duration: 1.29 seconds
+Dataset: PrimeKG Combined Drug-Disease Link Prediction | Train: 13143 | Val: 2816 | Test: 2817 | Features: 25
+Validation -> Acc: 0.9098, F1: 0.9056, ROC-AUC: 0.9657, PR-AUC: 0.9723
+Test       -> Acc: 0.8960, F1: 0.8895, ROC-AUC: 0.9605, PR-AUC: 0.9679
+[21:05:30 IST] ExtraTrees training started.
+[21:05:31 IST] ExtraTrees training completed.
+Training duration: 0.65 seconds
+Dataset: PrimeKG Combined Drug-Disease Link Prediction | Train: 13143 | Val: 2816 | Test: 2817 | Features: 25
+Validation -> Acc: 0.8967, F1: 0.8893, ROC-AUC: 0.9553, PR-AUC: 0.9645
+Test       -> Acc: 0.8843, F1: 0.8743, ROC-AUC: 0.9522, PR-AUC: 0.9613
+[21:05:31 IST] HistGradientBoosting training started.
+[21:05:32 IST] HistGradientBoosting training completed.
+Training duration: 1.32 seconds
+Dataset: PrimeKG Combined Drug-Disease Link Prediction | Train: 13143 | Val: 2816 | Test: 2817 | Features: 25
+Validation -> Acc: 0.9091, F1: 0.9054, ROC-AUC: 0.9655, PR-AUC: 0.9719
+Test       -> Acc: 0.8978, F1: 0.8920, ROC-AUC: 0.9611, PR-AUC: 0.9678
+[21:05:32 IST] MLPClassifier training started.
+[21:05:35 IST] MLPClassifier training completed.
+Training duration: 2.51 seconds
+Dataset: PrimeKG Combined Drug-Disease Link Prediction | Train: 13143 | Val: 2816 | Test: 2817 | Features: 25
+Validation -> Acc: 0.8892, F1: 0.8838, ROC-AUC: 0.9426, PR-AUC: 0.9563
+Test       -> Acc: 0.8779, F1: 0.8697, ROC-AUC: 0.9363, PR-AUC: 0.9489
+[21:05:35 IST] R-GCN graph construction & training started.
+Epoch: 1/20 | Start Timestamp: 21:05:39 IST | End Timestamp: 21:05:40 IST | Epoch Duration: 0.93 seconds | Training Loss: 0.70402 | Validation ROC-AUC: 0.7686 | Validation PR-AUC: 0.7935
+Epoch: 2/20 | Start Timestamp: 21:05:40 IST | End Timestamp: 21:05:41 IST | Epoch Duration: 0.87 seconds | Training Loss: 0.59619 | Validation ROC-AUC: 0.8084 | Validation PR-AUC: 0.8147
+Epoch: 3/20 | Start Timestamp: 21:05:41 IST | End Timestamp: 21:05:42 IST | Epoch Duration: 0.87 seconds | Training Loss: 0.44857 | Validation ROC-AUC: 0.8336 | Validation PR-AUC: 0.8081
+Epoch: 4/20 | Start Timestamp: 21:05:42 IST | End Timestamp: 21:05:43 IST | Epoch Duration: 0.88 seconds | Training Loss: 0.34596 | Validation ROC-AUC: 0.8508 | Validation PR-AUC: 0.8481
+Epoch: 5/20 | Start Timestamp: 21:05:43 IST | End Timestamp: 21:05:44 IST | Epoch Duration: 0.82 seconds | Training Loss: 0.27918 | Validation ROC-AUC: 0.8641 | Validation PR-AUC: 0.8588
+Epoch: 6/20 | Start Timestamp: 21:05:44 IST | End Timestamp: 21:05:45 IST | Epoch Duration: 0.86 seconds | Training Loss: 0.22870 | Validation ROC-AUC: 0.8737 | Validation PR-AUC: 0.8710
+Epoch: 7/20 | Start Timestamp: 21:05:45 IST | End Timestamp: 21:05:45 IST | Epoch Duration: 0.88 seconds | Training Loss: 0.18562 | Validation ROC-AUC: 0.8766 | Validation PR-AUC: 0.8725
+Epoch: 8/20 | Start Timestamp: 21:05:45 IST | End Timestamp: 21:05:46 IST | Epoch Duration: 0.83 seconds | Training Loss: 0.14833 | Validation ROC-AUC: 0.8820 | Validation PR-AUC: 0.8775
+Epoch: 9/20 | Start Timestamp: 21:05:46 IST | End Timestamp: 21:05:47 IST | Epoch Duration: 0.88 seconds | Training Loss: 0.12038 | Validation ROC-AUC: 0.8864 | Validation PR-AUC: 0.8830
+Epoch: 10/20 | Start Timestamp: 21:05:47 IST | End Timestamp: 21:05:48 IST | Epoch Duration: 0.86 seconds | Training Loss: 0.09572 | Validation ROC-AUC: 0.8890 | Validation PR-AUC: 0.8843
+Epoch: 11/20 | Start Timestamp: 21:05:48 IST | End Timestamp: 21:05:49 IST | Epoch Duration: 0.87 seconds | Training Loss: 0.08000 | Validation ROC-AUC: 0.8890 | Validation PR-AUC: 0.8819
+Epoch: 12/20 | Start Timestamp: 21:05:49 IST | End Timestamp: 21:05:50 IST | Epoch Duration: 0.86 seconds | Training Loss: 0.06139 | Validation ROC-AUC: 0.8934 | Validation PR-AUC: 0.8858
+Epoch: 13/20 | Start Timestamp: 21:05:50 IST | End Timestamp: 21:05:51 IST | Epoch Duration: 0.90 seconds | Training Loss: 0.04863 | Validation ROC-AUC: 0.8950 | Validation PR-AUC: 0.8872
+Epoch: 14/20 | Start Timestamp: 21:05:51 IST | End Timestamp: 21:05:51 IST | Epoch Duration: 0.85 seconds | Training Loss: 0.04124 | Validation ROC-AUC: 0.8958 | Validation PR-AUC: 0.8867
+Epoch: 15/20 | Start Timestamp: 21:05:51 IST | End Timestamp: 21:05:52 IST | Epoch Duration: 0.86 seconds | Training Loss: 0.03802 | Validation ROC-AUC: 0.8956 | Validation PR-AUC: 0.8879
+Epoch: 16/20 | Start Timestamp: 21:05:52 IST | End Timestamp: 21:05:53 IST | Epoch Duration: 0.84 seconds | Training Loss: 0.03440 | Validation ROC-AUC: 0.8957 | Validation PR-AUC: 0.8861
+Epoch: 17/20 | Start Timestamp: 21:05:53 IST | End Timestamp: 21:05:54 IST | Epoch Duration: 0.86 seconds | Training Loss: 0.02834 | Validation ROC-AUC: 0.8954 | Validation PR-AUC: 0.8882
+Epoch: 18/20 | Start Timestamp: 21:05:54 IST | End Timestamp: 21:05:55 IST | Epoch Duration: 0.86 seconds | Training Loss: 0.02182 | Validation ROC-AUC: 0.8953 | Validation PR-AUC: 0.8878
+Epoch: 19/20 | Start Timestamp: 21:05:55 IST | End Timestamp: 21:05:56 IST | Epoch Duration: 0.82 seconds | Training Loss: 0.02051 | Validation ROC-AUC: 0.8970 | Validation PR-AUC: 0.8902
+Epoch: 20/20 | Start Timestamp: 21:05:56 IST | End Timestamp: 21:05:57 IST | Epoch Duration: 0.88 seconds | Training Loss: 0.01629 | Validation ROC-AUC: 0.8976 | Validation PR-AUC: 0.8902
+[21:05:57 IST] R-GCN training completed. Training duration: 21.23 seconds.
+[21:05:57 IST] Comprehensive model evaluation (classification + ranking MRR/Hits@K) started.
+[21:06:02 IST] Evaluation completed in 5.14 seconds. Best model: RandomForest (Test Acc=0.8960, ROC-AUC=0.9605).
+====================================================
+FINAL MACHINE LEARNING TRAINING REPORT
+====================================================
+Total Datasets Discovered: 10
+Total Datasets Processed: 10
+Total Datasets Suitable for ML: 1
+Total Datasets Used for Graph Construction: 2
+Total Models Trained: 6
+Total Training Duration: 109.33 seconds
+Best Performing Model: RandomForest
+Best Test Accuracy: 89.60%
+Precision: 0.9485
+Recall: 0.8374
+F1-Score: 0.8895
+ROC-AUC: 0.9605
+PR-AUC: 0.9679
+Training Start Timestamp: 17-12-2026 09:04:13 PM IST
+Training End Timestamp: 17-12-2026 09:06:02 PM IST
+====================================================
+TRAINING COMPLETED SUCCESSFULLY
+====================================================
+
+====================================================
+AUTOMATIC MACHINE LEARNING TRAINING STARTED
+====================================================
+Project: Intelligent Drug Repurposing
+Start Date: 17-12-2026
+Start Time: 09:06:36 PM IST
+Dataset Root: DATA/
+Total CSV Files Found: 10
+Total Dataset Size: 4.177 GB
+====================================================
+[21:06:36 IST] Dataset 1/10: disease_features.csv
+[21:06:36 IST] Dataset inspection started.
+[21:06:37 IST] Dataset inspection completed.
+[21:06:37 IST] Rows: 44133
+[21:06:37 IST] Columns: 18
+[21:06:37 IST] Dataset 2/10: drug_features.csv
+[21:06:37 IST] Dataset inspection started.
+[21:06:37 IST] Dataset inspection completed.
+[21:06:37 IST] Rows: 7957
+[21:06:37 IST] Columns: 18
+[21:06:37 IST] Dataset 3/10: edges.csv
+[21:06:37 IST] Dataset inspection started.
+[21:06:43 IST] Dataset inspection completed.
+[21:06:43 IST] Rows: 8100498
+[21:06:43 IST] Columns: 4
+[21:06:43 IST] Dataset 4/10: kg.csv
+[21:06:43 IST] Dataset inspection started.
+[21:06:54 IST] Dataset inspection completed.
+[21:06:54 IST] Rows: 8100498
+[21:06:54 IST] Columns: 12
+[21:06:54 IST] Dataset 5/10: kg_giant.csv
+[21:06:54 IST] Dataset inspection started.
+[21:07:02 IST] Dataset inspection completed.
+[21:07:02 IST] Rows: 8196862
+[21:07:02 IST] Columns: 10
+[21:07:02 IST] Dataset 6/10: kg_grouped.csv
+[21:07:02 IST] Dataset inspection started.
+[21:07:12 IST] Dataset inspection completed.
+[21:07:12 IST] Rows: 8100498
+[21:07:12 IST] Columns: 10
+[21:07:12 IST] Dataset 7/10: kg_grouped_diseases.csv
+[21:07:12 IST] Dataset inspection started.
+[21:07:12 IST] Dataset inspection completed.
+[21:07:12 IST] Rows: 22205
+[21:07:12 IST] Columns: 6
+[21:07:12 IST] Dataset 8/10: kg_grouped_diseases_bert_map.csv
+[21:07:12 IST] Dataset inspection started.
+[21:07:12 IST] Dataset inspection completed.
+[21:07:12 IST] Rows: 6392
+[21:07:12 IST] Columns: 7
+[21:07:12 IST] Dataset 9/10: kg_raw.csv
+[21:07:12 IST] Dataset inspection started.
+[21:07:21 IST] Dataset inspection completed.
+[21:07:21 IST] Rows: 8197026
+[21:07:21 IST] Columns: 10
+[21:07:21 IST] Dataset 10/10: nodes.csv
+[21:07:21 IST] Dataset inspection started.
+[21:07:21 IST] Dataset inspection completed.
+[21:07:21 IST] Rows: 129375
+[21:07:21 IST] Columns: 5
+[21:07:21 IST] Suitability analysis complete: PrimeKG Drug-Disease Link Prediction (nodes.csv + edges.csv + drug_features.csv + disease_features.csv) (ML=0, Graph=2, Features=2, Redundant=4).
+[21:07:21 IST] Generated 3 reusable ML artifacts in generated_ml/.
+[21:07:21 IST] Preprocessing started for nodes.csv (Suitable for graph construction).
+[21:07:22 IST] Preprocessing completed for nodes.csv.
+[21:07:22 IST] Processing duration: 0.30 seconds.
+[21:07:22 IST] Dataset role: Used for graph construction (retained 129,375/129,375 canonical nodes).
+[21:07:22 IST] Preprocessing started for disease_features.csv (Suitable for feature engineering).
+[21:07:22 IST] Preprocessing completed for disease_features.csv.
+[21:07:22 IST] Processing duration: 0.51 seconds.
+[21:07:22 IST] Dataset role: Used for feature engineering & metadata display (aggregated 44,133 rows into 17,080 unique disease node_index entries).
+[21:07:22 IST] Preprocessing started for drug_features.csv (Suitable for feature engineering).
+[21:07:22 IST] Preprocessing completed for drug_features.csv.
+[21:07:22 IST] Processing duration: 0.14 seconds.
+[21:07:22 IST] Dataset role: Used for feature engineering (7,957 drugs; parsed numeric MW/TPSA/cLogP; removed leakage-prone free-text indication column from ML matrix).
+[21:07:22 IST] Preprocessing started for edges.csv (Suitable for graph construction).
+[21:07:24 IST] Preprocessing completed for edges.csv.
+[21:07:24 IST] Processing duration: 2.12 seconds.
+[21:07:24 IST] Dataset role: Used for graph construction & link-prediction labels; checked 8,100,498 edges (0 invalid), extracted 9,388 unique (drug, disease) indication pairs.
+[21:07:24 IST] Preprocessing started for kg.csv (Duplicate or redundant dataset).
+[21:07:24 IST] Preprocessing completed for kg.csv.
+[21:07:24 IST] Processing duration: 0.00 seconds.
+[21:07:24 IST] Dataset role: Duplicate/redundant full-graph export; skipped preprocessing (covered by nodes.csv + edges.csv).
+[21:07:24 IST] Preprocessing started for kg_giant.csv (Duplicate or redundant dataset).
+[21:07:24 IST] Preprocessing completed for kg_giant.csv.
+[21:07:24 IST] Processing duration: 0.00 seconds.
+[21:07:24 IST] Dataset role: Duplicate/redundant full-graph export; skipped preprocessing (covered by nodes.csv + edges.csv).
+[21:07:24 IST] Preprocessing started for kg_grouped.csv (Duplicate or redundant dataset).
+[21:07:24 IST] Preprocessing completed for kg_grouped.csv.
+[21:07:24 IST] Processing duration: 0.00 seconds.
+[21:07:24 IST] Dataset role: Duplicate/redundant full-graph export; skipped preprocessing (covered by nodes.csv + edges.csv).
+[21:07:24 IST] Preprocessing started for kg_grouped_diseases.csv (Supporting or reference data).
+[21:07:24 IST] Preprocessing completed for kg_grouped_diseases.csv.
+[21:07:24 IST] Processing duration: 0.00 seconds.
+[21:07:24 IST] Dataset role: Supporting reference table; retained for lookup only (no ML model trained on this file).
+[21:07:24 IST] Preprocessing started for kg_grouped_diseases_bert_map.csv (Supporting or reference data).
+[21:07:24 IST] Preprocessing completed for kg_grouped_diseases_bert_map.csv.
+[21:07:24 IST] Processing duration: 0.00 seconds.
+[21:07:24 IST] Dataset role: Supporting reference table; retained for lookup only (no ML model trained on this file).
+[21:07:24 IST] Preprocessing started for kg_raw.csv (Duplicate or redundant dataset).
+[21:07:24 IST] Preprocessing completed for kg_raw.csv.
+[21:07:24 IST] Processing duration: 0.00 seconds.
+[21:07:24 IST] Dataset role: Duplicate/redundant full-graph export; skipped preprocessing (covered by nodes.csv + edges.csv).
+[21:07:24 IST] Feature engineering started on PrimeKG combined graph.
+[21:07:33 IST] Feature engineering completed in 8.52 seconds (train=13143, val=2816, test=2817, features=25).
+[21:07:33 IST] LogisticRegression valid checkpoint found — resuming from logisticregression.joblib.
+Dataset: PrimeKG Combined Drug-Disease Link Prediction | Train: 13143 | Val: 2816 | Test: 2817 | Features: 25
+Validation -> Acc: 0.8725, F1: 0.8643, ROC-AUC: 0.9335, PR-AUC: 0.9481
+Test       -> Acc: 0.8672, F1: 0.8568, ROC-AUC: 0.9280, PR-AUC: 0.9442
+[21:07:33 IST] RandomForest valid checkpoint found — resuming from randomforest.joblib.
+Dataset: PrimeKG Combined Drug-Disease Link Prediction | Train: 13143 | Val: 2816 | Test: 2817 | Features: 25
+Validation -> Acc: 0.9098, F1: 0.9056, ROC-AUC: 0.9657, PR-AUC: 0.9723
+Test       -> Acc: 0.8960, F1: 0.8895, ROC-AUC: 0.9605, PR-AUC: 0.9679
+[21:07:33 IST] ExtraTrees valid checkpoint found — resuming from extratrees.joblib.
+Dataset: PrimeKG Combined Drug-Disease Link Prediction | Train: 13143 | Val: 2816 | Test: 2817 | Features: 25
+Validation -> Acc: 0.8967, F1: 0.8893, ROC-AUC: 0.9553, PR-AUC: 0.9645
+Test       -> Acc: 0.8843, F1: 0.8743, ROC-AUC: 0.9522, PR-AUC: 0.9613
+[21:07:34 IST] HistGradientBoosting valid checkpoint found — resuming from histgradientboosting.joblib.
+Dataset: PrimeKG Combined Drug-Disease Link Prediction | Train: 13143 | Val: 2816 | Test: 2817 | Features: 25
+Validation -> Acc: 0.9091, F1: 0.9054, ROC-AUC: 0.9655, PR-AUC: 0.9719
+Test       -> Acc: 0.8978, F1: 0.8920, ROC-AUC: 0.9611, PR-AUC: 0.9678
+[21:07:34 IST] MLPClassifier valid checkpoint found — resuming from mlpclassifier.joblib.
+Dataset: PrimeKG Combined Drug-Disease Link Prediction | Train: 13143 | Val: 2816 | Test: 2817 | Features: 25
+Validation -> Acc: 0.8892, F1: 0.8838, ROC-AUC: 0.9426, PR-AUC: 0.9563
+Test       -> Acc: 0.8779, F1: 0.8697, ROC-AUC: 0.9363, PR-AUC: 0.9489
+[21:07:34 IST] R-GCN valid checkpoint found — resuming from rgcn_model.pt.
+[21:07:34 IST] Comprehensive model evaluation (classification + ranking MRR/Hits@K) started.
+[21:07:39 IST] Evaluation completed in 4.38 seconds. Best model: RandomForest (Test Acc=0.8960, ROC-AUC=0.9605).
+====================================================
+FINAL MACHINE LEARNING TRAINING REPORT
+====================================================
+Total Datasets Discovered: 10
+Total Datasets Processed: 10
+Total Datasets Suitable for ML: 1
+Total Datasets Used for Graph Construction: 2
+Total Models Trained: 6
+Total Training Duration: 62.65 seconds
+Best Performing Model: RandomForest
+Best Test Accuracy: 89.60%
+Precision: 0.9485
+Recall: 0.8374
+F1-Score: 0.8895
+ROC-AUC: 0.9605
+PR-AUC: 0.9679
+Training Start Timestamp: 17-12-2026 09:06:36 PM IST
+Training End Timestamp: 17-12-2026 09:07:39 PM IST
+====================================================
+TRAINING COMPLETED SUCCESSFULLY
+====================================================

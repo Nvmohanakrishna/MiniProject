@@ -1,0 +1,23 @@
+{
+  "project": "Intelligent Drug Repurposing",
+  "dataset_root": "DATA",
+  "has_primekg_core": true,
+  "combined_ml_task": "PrimeKG Drug-Disease Link Prediction (nodes.csv + edges.csv + drug_features.csv + disease_features.csv)",
+  "models": [
+    "LogisticRegression",
+    "RandomForest",
+    "ExtraTrees",
+    "HistGradientBoosting",
+    "MLPClassifier",
+    "R-GCN"
+  ],
+  "split_strategy": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15,
+    "seed": 42
+  },
+  "neg_ratio": 1,
+  "rgcn_epochs": 20,
+  "standalone_supervised_datasets": []
+}

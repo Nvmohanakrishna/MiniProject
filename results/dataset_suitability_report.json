@@ -1,0 +1,190 @@
+{
+  "dataset_root": "DATA",
+  "total_datasets_discovered": 10,
+  "has_primekg_core": true,
+  "counts_by_category": {
+    "Suitable for supervised ML": 0,
+    "Suitable for graph construction": 2,
+    "Suitable for feature engineering": 2,
+    "Supporting or reference data": 2,
+    "Duplicate or redundant dataset": 4,
+    "Not directly suitable for ML training": 0
+  },
+  "combined_ml_task": "PrimeKG Drug-Disease Link Prediction (nodes.csv + edges.csv + drug_features.csv + disease_features.csv)",
+  "standalone_supervised_datasets": [],
+  "graph_construction_datasets": [
+    "DATA/edges.csv",
+    "DATA/nodes.csv"
+  ],
+  "feature_engineering_datasets": [
+    "DATA/disease_features.csv",
+    "DATA/drug_features.csv"
+  ],
+  "redundant_datasets": [
+    "DATA/kg.csv",
+    "DATA/kg_giant.csv",
+    "DATA/kg_grouped.csv",
+    "DATA/kg_raw.csv"
+  ],
+  "datasets": [
+    {
+      "filename": "disease_features.csv",
+      "relative_path": "DATA/disease_features.csv",
+      "size_mb": 107.21,
+      "rows": 44133,
+      "columns": 18,
+      "domains": [
+        "Disease information",
+        "Gene/Protein information"
+      ],
+      "suitability_category": "Suitable for feature engineering",
+      "pipeline_role": "disease_features",
+      "reason": "Provides MONDO/Orphanet/Mayo disease metadata keyed by node_index; aggregated per node_index for disease context without label leakage.",
+      "missing_values_total": 447649,
+      "duplicate_rows": 0
+    },
+    {
+      "filename": "drug_features.csv",
+      "relative_path": "DATA/drug_features.csv",
+      "size_mb": 9.34,
+      "rows": 7957,
+      "columns": 18,
+      "domains": [
+        "Drug information",
+        "Gene/Protein information",
+        "Biological pathway information",
+        "Physicochemical & pharmacological features"
+      ],
+      "suitability_category": "Suitable for feature engineering",
+      "pipeline_role": "drug_features",
+      "reason": "Provides drug physicochemical and descriptive attributes keyed by node_index; joined onto drug-disease pairs during feature engineering.",
+      "missing_values_total": 77792,
+      "duplicate_rows": 0
+    },
+    {
+      "filename": "edges.csv",
+      "relative_path": "DATA/edges.csv",
+      "size_mb": 368.67,
+      "rows": 8100498,
+      "columns": 4,
+      "domains": [
+        "Gene/Protein information",
+        "Drug-disease & drug-target graph relationships"
+      ],
+      "suitability_category": "Suitable for graph construction",
+      "pipeline_role": "graph_edges_and_labels",
+      "reason": "Contains multi-relational graph triples (drug-disease indications, drug-protein targets, PPI, pathways). Combined with nodes.csv to construct Knowledge Graph and supervised drug-disease link prediction samples.",
+      "missing_values_total": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "filename": "kg.csv",
+      "relative_path": "DATA/kg.csv",
+      "size_mb": 936.27,
+      "rows": 8100498,
+      "columns": 12,
+      "domains": [
+        "Gene/Protein information",
+        "Drug-disease & drug-target graph relationships"
+      ],
+      "suitability_category": "Duplicate or redundant dataset",
+      "pipeline_role": "redundant_kg_export",
+      "reason": "Full Knowledge Graph variant duplicated by nodes.csv + edges.csv; skipped from loading to avoid redundant RAM usage and duplicate edges.",
+      "missing_values_total": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "filename": "kg_giant.csv",
+      "relative_path": "DATA/kg_giant.csv",
+      "size_mb": 851.94,
+      "rows": 8196862,
+      "columns": 10,
+      "domains": [
+        "Gene/Protein information",
+        "Drug-disease & drug-target graph relationships"
+      ],
+      "suitability_category": "Duplicate or redundant dataset",
+      "pipeline_role": "redundant_kg_export",
+      "reason": "Full Knowledge Graph variant duplicated by nodes.csv + edges.csv; skipped from loading to avoid redundant RAM usage and duplicate edges.",
+      "missing_values_total": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "filename": "kg_grouped.csv",
+      "relative_path": "DATA/kg_grouped.csv",
+      "size_mb": 847.18,
+      "rows": 8100498,
+      "columns": 10,
+      "domains": [
+        "Gene/Protein information",
+        "Drug-disease & drug-target graph relationships"
+      ],
+      "suitability_category": "Duplicate or redundant dataset",
+      "pipeline_role": "redundant_kg_export",
+      "reason": "Full Knowledge Graph variant duplicated by nodes.csv + edges.csv; skipped from loading to avoid redundant RAM usage and duplicate edges.",
+      "missing_values_total": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "filename": "kg_grouped_diseases.csv",
+      "relative_path": "DATA/kg_grouped_diseases.csv",
+      "size_mb": 2.59,
+      "rows": 22205,
+      "columns": 6,
+      "domains": [
+        "Disease information"
+      ],
+      "suitability_category": "Supporting or reference data",
+      "pipeline_role": "supporting_mapping",
+      "reason": "Supporting disease ontology / BERT grouping reference table.",
+      "missing_values_total": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "filename": "kg_grouped_diseases_bert_map.csv",
+      "relative_path": "DATA/kg_grouped_diseases_bert_map.csv",
+      "size_mb": 1.27,
+      "rows": 6392,
+      "columns": 7,
+      "domains": [
+        "Disease information"
+      ],
+      "suitability_category": "Supporting or reference data",
+      "pipeline_role": "supporting_mapping",
+      "reason": "Supporting disease ontology / BERT grouping reference table.",
+      "missing_values_total": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "filename": "kg_raw.csv",
+      "relative_path": "DATA/kg_raw.csv",
+      "size_mb": 851.96,
+      "rows": 8197026,
+      "columns": 10,
+      "domains": [
+        "Gene/Protein information",
+        "Drug-disease & drug-target graph relationships"
+      ],
+      "suitability_category": "Duplicate or redundant dataset",
+      "pipeline_role": "redundant_kg_export",
+      "reason": "Full Knowledge Graph variant duplicated by nodes.csv + edges.csv; skipped from loading to avoid redundant RAM usage and duplicate edges.",
+      "missing_values_total": 0,
+      "duplicate_rows": 0
+    },
+    {
+      "filename": "nodes.csv",
+      "relative_path": "DATA/nodes.csv",
+      "size_mb": 7.5,
+      "rows": 129375,
+      "columns": 5,
+      "domains": [
+        "Gene/Protein information"
+      ],
+      "suitability_category": "Suitable for graph construction",
+      "pipeline_role": "graph_nodes",
+      "reason": "Defines canonical entity indices and types (drug, disease, gene/protein, pathway); used for Knowledge Graph construction and leakage-free identifier mapping.",
+      "missing_values_total": 0,
+      "duplicate_rows": 0
+    }
+  ]
+}

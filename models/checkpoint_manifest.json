@@ -1,0 +1,27 @@
+{
+  "fingerprint": "66d940773b9f242e",
+  "seed": 42,
+  "neg_ratio": 1,
+  "classical_models": {
+    "LogisticRegression": {
+      "training_duration_sec": 0.16
+    },
+    "RandomForest": {
+      "training_duration_sec": 1.29
+    },
+    "ExtraTrees": {
+      "training_duration_sec": 0.65
+    },
+    "HistGradientBoosting": {
+      "training_duration_sec": 1.32
+    },
+    "MLPClassifier": {
+      "training_duration_sec": 2.51
+    }
+  },
+  "rgcn": {
+    "enabled": true,
+    "epochs": 20,
+    "training_duration_sec": 21.23
+  }
+}

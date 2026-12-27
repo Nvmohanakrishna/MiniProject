@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligent Drug Repurposing</title>
+  <link rel="stylesheet" href="/static/styles.css?v=16" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Single Main Header -->
+    <header class="hero-header">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 1200 112" preserveAspectRatio="xMidYMid slice" class="hero-svg">
+          <defs>
+            <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="0.35">
+              <stop offset="0%" stop-color="#072b59"/>
+              <stop offset="50%" stop-color="#0b4f8d"/>
+              <stop offset="100%" stop-color="#087bb9"/>
+            </linearGradient>
+            <linearGradient id="capBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.68"/>
+            </linearGradient>
+            <linearGradient id="capWhite" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.72"/>
+            </linearGradient>
+            <radialGradient id="heroGlow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="112" fill="url(#heroBg)"/>
+          <circle cx="760" cy="56" r="125" fill="url(#heroGlow)"/>
+          <circle cx="1010" cy="44" r="90" fill="url(#heroGlow)"/>
+          <g stroke="#bae6fd" stroke-opacity="0.22" stroke-width="1.2" fill="none">
+            <polyline points="560,96 615,68 675,82 730,50 790,66 845,38 905,58 970,34 1035,56 1105,36"/>
+            <polygon points="915,64 930,55 945,64 945,81 930,90 915,81"/>
+            <polygon points="945,64 960,55 975,64 975,81 960,90 945,81"/>
+          </g>
+          <g stroke-linecap="round" opacity="0.42">
+            <path d="M625,10 C648,40 602,72 625,102" stroke="#bae6fd" stroke-width="2.2" fill="none"/>
+            <path d="M652,10 C629,40 675,72 652,102" stroke="#7dd3fc" stroke-width="2.2" fill="none"/>
+            <line x1="631" y1="26" x2="646" y2="26" stroke="#e0f2fe" stroke-width="1.4"/>
+            <line x1="634" y1="48" x2="643" y2="48" stroke="#e0f2fe" stroke-width="1.4"/>
+            <line x1="629" y1="70" x2="648" y2="70" stroke="#e0f2fe" stroke-width="1.4"/>
+          </g>
+          <g transform="translate(755,68) rotate(-26) scale(0.82)">
+            <rect x="0" y="0" width="84" height="32" rx="16" fill="url(#capBlue)" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="1.3"/>
+            <path d="M42,0 H68 A16,16 0 0 1 68,32 H42 Z" fill="url(#capWhite)"/>
+            <line x1="42" y1="0" x2="42" y2="32" stroke="#bae6fd" stroke-width="1.2"/>
+          </g>
+          <g transform="translate(855,28) rotate(30) scale(0.7)">
+            <rect x="0" y="0" width="80" height="30" rx="15" fill="url(#capWhite)" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="1.2"/>
+            <path d="M40,0 H65 A15,15 0 0 1 65,30 H40 Z" fill="url(#capBlue)"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-header-inner">
+        <h1>Intelligent Drug Repurposing</h1>
+        <div class="header-user hidden" id="header-user">
+          <span class="user-badge">
+            <span class="user-avatar" id="user-avatar">R</span>
+            <span id="user-name">Researcher</span>
+          </span>
+          <button type="button" class="btn-logout" id="btn-logout">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- STEP 1: LOGIN PAGE ONLY -->
+      <section id="step-login" class="step-screen" aria-label="Login">
+        <div class="card big-screen-card login-card">
+          <div class="card-header header-blue">
+            <span class="header-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21a8 8 0 0 0-16 0"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+            <div>
+              <h2>Login</h2>
+              <p class="card-header-sub">Sign in to continue</p>
+            </div>
+          </div>
+
+          <form class="card-body form-stack" id="login-form" novalidate>
+            <div class="field-group">
+              <label for="login-email">Username or Email</label>
+              <input type="text" id="login-email" class="text-input input-big" placeholder="Enter username or email" autocomplete="username" required />
+            </div>
+
+            <div class="field-group">
+              <label for="login-password">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="login-password" class="text-input input-big" placeholder="Enter password" autocomplete="current-password" required />
+                <button type="button" class="pwd-toggle" id="btn-toggle-pwd">Show</button>
+              </div>
+            </div>
+
+            <div class="login-options">
+              <label class="remember-label">
+                <input type="checkbox" id="login-remember" />
+                <span>Remember me</span>
+              </label>
+              <button type="button" class="link-btn" id="btn-fill-demo">Use Demo Account</button>
+            </div>
+
+            <div id="login-error" class="inline-error hidden" role="alert"></div>
+
+            <button type="submit" class="btn-primary-cta btn-big">
+              <span>Sign In</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- STEP 2: ENTER DRUG NAME ONLY (One Drug -> Multiple Diseases) -->
+      <section id="step-drug" class="step-screen hidden" aria-label="Enter Drug Name">
+        <div class="card big-screen-card">
+          <div class="card-header header-blue">
+            <span class="header-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+              </svg>
+            </span>
+            <h2>Enter Drug Name</h2>
+          </div>
+
+          <form class="card-body form-stack" id="drug-step-form" novalidate>
+            <div class="autocomplete-wrap">
+              <span class="input-prefix-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="7"/>
+                  <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="drug-search-input"
+                class="text-input with-icon input-xl"
+                placeholder="Enter drug name..."
+                autocomplete="off"
+                aria-label="Enter drug name"
+              />
+              <div id="drug-suggestions" class="suggestions hidden" role="listbox"></div>
+            </div>
+
+            <div class="field-group">
+              <label for="top-k-select">Number of Diseases</label>
+              <select id="top-k-select" class="text-input input-big">
+                <option value="5">Top 5 Diseases</option>
+                <option value="10" selected>Top 10 Diseases</option>
+              </select>
+            </div>
+
+            <div id="drug-error" class="inline-error hidden" role="alert"></div>
+
+            <button type="submit" class="btn-primary-cta btn-xl" id="btn-predict">
+              <span id="btn-predict-text">Predict Possible Diseases &rarr;</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- STEP 3: MULTIPLE PREDICTED DISEASES RESULT ONLY -->
+      <section id="step-result" class="step-screen hidden" aria-label="Predicted Diseases Result">
+        <div class="card big-screen-card kg-screen-card">
+          <div class="card-header header-green">
+            <span class="header-icon icon-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </span>
+            <h2>Predicted Diseases for <span id="result-drug-title">--</span></h2>
+            <button type="button" class="btn-back" id="btn-back-to-drug">&larr; Back</button>
+          </div>
+
+          <div class="card-body form-stack">
+            <div class="selected-banner">
+              <span class="meta-label">Drug Information</span>
+              <div class="selected-banner-title" id="result-drug-name">--</div>
+              <p class="selected-banner-sub" id="result-drug-meta">--</p>
+            </div>
+
+            <!-- Target Diversity & Data Quality Analysis (PDF Sec 4A) -->
+            <div class="diversity-banner hidden" id="diversity-banner"></div>
+
+            <div class="table-wrap">
+              <table class="data-table data-table-big result-interactive-table">
+                <thead>
+                  <tr>
+                    <th style="width: 60px;">Rank</th>
+                    <th>Disease Name</th>
+                    <th style="width: 110px;">Score</th>
+                    <th style="width: 130px;">Novelty</th>
+                    <th style="width: 120px;">Uncertainty</th>
+                    <th style="width: 96px;">Priority</th>
+                    <th>Target Proteins</th>
+                    <th>Pathway</th>
+                  </tr>
+                </thead>
+                <tbody id="result-tbody"></tbody>
+              </table>
+            </div>
+            <p class="nd-meta" style="margin: -8px 0 0;">Tip: Click any disease row above to inspect its <strong>Explainable AI &amp; Counterfactual Sensitivity</strong> analysis.</p>
+
+            <!-- Inline Explainable AI + Counterfactual Sensitivity Drawer -->
+            <div class="xai-cf-drawer hidden" id="xai-cf-drawer">
+              <div class="xai-cf-head">
+                <div>
+                  <span class="meta-label">Explainable AI &amp; Counterfactual Analysis</span>
+                  <h3 id="xai-cf-title">--</h3>
+                </div>
+                <span class="pill-badge pill-green" id="xai-cf-score">--</span>
+              </div>
+              <p class="xai-cf-summary" id="xai-cf-summary">Loading counterfactual analysis...</p>
+
+              <div class="xai-cf-bars" id="xai-cf-bars"></div>
+
+              <div class="safety-section">
+                <div class="safety-section-head"><h3>Biological Reasoning</h3></div>
+                <ul class="top20-sym-list" id="xai-cf-reasons"></ul>
+              </div>
+
+              <div class="xai-cf-chips-row">
+                <div>
+                  <span class="meta-label">Shared Target Proteins</span>
+                  <div class="safety-chip-grid" id="xai-cf-proteins"></div>
+                </div>
+                <div>
+                  <span class="meta-label">Shared Biological Pathways</span>
+                  <div class="safety-chip-grid" id="xai-cf-pathways"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-action-row">
+              <button type="button" class="btn-secondary-report" id="btn-download-report">
+                <span>Download Research Report</span>
+              </button>
+              <button type="button" class="btn-primary-cta btn-big" id="btn-to-kg" style="flex:1;">
+                <span>Next: Knowledge Graph &rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: KNOWLEDGE GRAPH ONLY (1 Drug -> Multiple Diseases & Proteins) -->
+      <section id="step-kg" class="step-screen hidden" aria-label="Knowledge Graph">
+        <div class="card big-screen-card kg-screen-card">
+          <div class="card-header header-pink">
+            <span class="header-icon icon-pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2.6"/>
+                <circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/>
+                <circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/>
+                <line x1="6.6" y1="7.4" x2="10.1" y2="10.2"/>
+                <line x1="17.4" y1="7.4" x2="13.9" y2="10.2"/>
+                <line x1="6.6" y1="16.6" x2="10.1" y2="13.8"/>
+                <line x1="17.4" y1="16.6" x2="13.9" y2="13.8"/>
+              </svg>
+            </span>
+            <h2>Knowledge Graph</h2>
+            <div class="kg-header-actions">
+              <button type="button" class="ctrl-btn" id="kg-zoom-in" title="Zoom in">+</button>
+              <button type="button" class="ctrl-btn" id="kg-zoom-out" title="Zoom out">&minus;</button>
+              <button type="button" class="ctrl-btn" id="kg-reset" title="Reset view">Reset</button>
+              <button type="button" class="btn-back" id="btn-back-to-result">&larr; Back</button>
+            </div>
+          </div>
+
+          <div class="card-body form-stack">
+            <div class="kg-legend">
+              <span class="legend-item"><span class="dot dot-blue"></span>Drug</span>
+              <span class="legend-item"><span class="dot dot-red"></span>Disease</span>
+              <span class="legend-item"><span class="dot dot-green"></span>Protein / Gene</span>
+            </div>
+
+            <div class="kg-stage" id="kg-stage">
+              <svg id="kg-svg" viewBox="0 0 920 480" class="kg-svg" role="img" aria-label="Interactive Knowledge Graph"></svg>
+            </div>
+
+            <div class="node-detail-bar" id="node-detail-bar">
+              <span class="dot" id="nd-dot"></span>
+              <strong id="nd-label">Click any node to view details</strong>
+              <span class="nd-meta" id="nd-meta"></span>
+            </div>
+
+            <button type="button" class="btn-primary-cta btn-big" id="btn-to-gnn">
+              <span>Next: Graph Neural Networks (R-GCN) &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5: GRAPH NEURAL NETWORKS (R-GCN) ONLY -->
+      <section id="step-gnn" class="step-screen hidden" aria-label="Graph Neural Networks">
+        <div class="card big-screen-card kg-screen-card">
+          <div class="card-header header-purple">
+            <span class="header-icon icon-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="6" r="2.2"/><circle cx="5" cy="18" r="2.2"/>
+                <circle cx="12" cy="12" r="2.4"/>
+                <circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/>
+                <line x1="7" y1="7.4" x2="10" y2="10.4"/>
+                <line x1="7" y1="16.6" x2="10" y2="13.6"/>
+                <line x1="14" y1="10.4" x2="17" y2="7.4"/>
+                <line x1="14" y1="13.6" x2="17" y2="16.6"/>
+              </svg>
+            </span>
+            <h2>Graph Neural Networks (R-GCN)</h2>
+            <button type="button" class="btn-back" id="btn-back-to-kg">&larr; Back</button>
+          </div>
+
+          <div class="card-body form-stack">
+            <div class="selected-banner gnn-banner">
+              <span class="meta-label">Trained GNN Architecture</span>
+              <div class="selected-banner-title">R-GCN — Relational Graph Convolutional Network</div>
+              <p class="selected-banner-sub" id="gnn-subtitle">Loading trained model metrics from PrimeKG...</p>
+            </div>
+
+            <div class="gnn-kpi-row">
+              <div class="gnn-kpi kpi-blue">
+                <span>Accuracy</span>
+                <strong id="gnn-acc">--</strong>
+              </div>
+              <div class="gnn-kpi kpi-green">
+                <span>Precision</span>
+                <strong id="gnn-prec">--</strong>
+              </div>
+              <div class="gnn-kpi kpi-amber">
+                <span>Recall</span>
+                <strong id="gnn-rec">--</strong>
+              </div>
+              <div class="gnn-kpi kpi-red">
+                <span>F1-Score</span>
+                <strong id="gnn-f1">--</strong>
+              </div>
+            </div>
+
+            <div class="gnn-chip-row" id="gnn-ranking-chips"></div>
+
+            <div class="gnn-chart-box">
+              <div class="gnn-chart-title">R-GCN Training Loss &amp; Validation AUC (20 Epochs)</div>
+              <div class="kg-legend" style="margin: 6px 0 8px;">
+                <span class="legend-item"><span class="dot" style="background:#dc2626;"></span>Training Loss</span>
+                <span class="legend-item"><span class="dot" style="background:#2563eb;"></span>Val ROC-AUC</span>
+                <span class="legend-item"><span class="dot" style="background:#16a34a;"></span>Val PR-AUC</span>
+              </div>
+              <svg id="gnn-curve-svg" viewBox="0 0 920 280" class="gnn-curve-svg" role="img" aria-label="R-GCN training curves"></svg>
+            </div>
+
+            <div class="gnn-section-title">R-GCN vs All Trained Models (Held-Out Test Set)</div>
+            <div class="table-wrap">
+              <table class="data-table data-table-big">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Accuracy</th>
+                    <th>F1-Score</th>
+                    <th>ROC-AUC</th>
+                    <th>PR-AUC</th>
+                    <th>MRR</th>
+                    <th>Hits@10</th>
+                  </tr>
+                </thead>
+                <tbody id="gnn-compare-tbody"></tbody>
+              </table>
+            </div>
+
+            <button type="button" class="btn-primary-cta btn-big" id="btn-to-safety">
+              <span>Next: Safety &amp; Age-Based Dosage &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 6: STRUCTURED SIDE EFFECTS, AGE-BASED DOSAGE GUIDANCE & SAFETY -->
+      <section id="step-safety" class="step-screen hidden" aria-label="Side Effects and Age-Based Dosage Info">
+        <div class="card big-screen-card top20-card">
+          <div class="card-header header-amber">
+            <span class="header-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 9v4"/><path d="M12 17h.01"/>
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              </svg>
+            </span>
+            <h2>Safety &amp; Age-Based Dosage — <span id="safety-drug-title">--</span></h2>
+            <button type="button" class="btn-back" id="btn-back-to-gnn">&larr; Back</button>
+          </div>
+
+          <div class="card-body form-stack">
+            <!-- Top Drug Summary & Match Badge -->
+            <div class="safety-summary-bar">
+              <div>
+                <div class="safety-summary-class" id="safety-drug-class">Loading class...</div>
+                <div class="safety-summary-sub" id="safety-source-label">Loading dataset...</div>
+              </div>
+              <div class="safety-summary-badges">
+                <span class="pill-badge pill-green" id="safety-match-count">0/5 Matched</span>
+                <span class="badge-false" id="safety-overall-badge">FALSE</span>
+              </div>
+            </div>
+
+            <!-- Interactive Numeric Age Input -->
+            <div class="safety-age-panel">
+              <div class="field-group" style="flex: 1; min-width: 220px;">
+                <label for="safety-age-input">Enter Patient Age (Years: 0–130)</label>
+                <input type="number" id="safety-age-input" class="text-input input-big" min="0" max="130" value="35" />
+              </div>
+              <div class="field-group" style="flex: 1; min-width: 220px;">
+                <label for="age-group-select">Age Group</label>
+                <select id="age-group-select" class="text-input input-big">
+                  <option value="child">Child (Under 18)</option>
+                  <option value="adult" selected>Adult (18–64)</option>
+                  <option value="senior">Senior (65+)</option>
+                </select>
+              </div>
+              <button type="button" class="btn-primary-cta btn-big age-apply-btn" id="btn-apply-age">
+                <span>Get Age Guidance</span>
+              </button>
+            </div>
+
+            <!-- Clean Organized 5-Field Table -->
+            <div class="table-wrap">
+              <table class="data-table data-table-big safety-structured-table">
+                <thead>
+                  <tr>
+                    <th style="width: 24%;">Category</th>
+                    <th>Structured Output</th>
+                    <th style="width: 110px; text-align:center;">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="safety-summary-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Clinical Monitoring Flags -->
+            <div class="safety-section" id="safety-flags-section">
+              <div class="safety-section-head">
+                <h3>Clinical Monitoring Protocol Flags</h3>
+              </div>
+              <div class="safety-chip-grid" id="safety-flags-list"></div>
+            </div>
+
+            <!-- Clear Educational Notice -->
+            <div class="safety-alert-box">
+              <strong>Medical Safety Notice</strong>
+              <p id="safety-dosage-notice">Exact mg doses depend on diagnosis, body weight/surface area, and organ function — always consult a licensed doctor or pharmacist.</p>
+              <p style="margin-top: 6px; font-size: 13px;"><em>Important: Missing side effects or contraindications in PrimeKG do NOT mean a drug is safe — human medical review is always required.</em></p>
+            </div>
+
+            <!-- Reported Side Effects & Contraindications Chips -->
+            <div class="safety-section">
+              <div class="safety-section-head">
+                <h3>Reported Side Effects (PrimeKG <code>drug_effect</code>)</h3>
+                <span class="pill-badge pill-amber" id="safety-effect-count">0 recorded</span>
+              </div>
+              <div class="safety-chip-grid" id="safety-effects-list"></div>
+            </div>
+
+            <div class="safety-section">
+              <div class="safety-section-head">
+                <h3>Contraindications (PrimeKG <code>contraindication</code>)</h3>
+                <span class="pill-badge pill-red-soft" id="safety-contra-count">0 recorded</span>
+              </div>
+              <div class="safety-chip-grid" id="safety-contras-list"></div>
+            </div>
+
+            <button type="button" class="btn-primary-cta btn-big" id="btn-to-top20">
+              <span>Next: Top 20 Drugs Check (TRUE / FALSE) &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 7: TOP 20 DRUGS 5-POINT CHECK (TRUE / FALSE) -->
+      <section id="step-top20" class="step-screen hidden" aria-label="Top 20 Drugs Verification Dashboard">
+        <div class="card big-screen-card top20-card">
+          <div class="card-header header-blue">
+            <span class="header-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </span>
+            <h2>Top 20 Drugs — 5-Field Check (TRUE / FALSE)</h2>
+            <button type="button" class="btn-back" id="btn-back-to-safety">&larr; Back</button>
+          </div>
+
+          <div class="card-body form-stack">
+            <div class="safety-alert-box">
+              <strong>Dataset Verification Rule (TRUE / FALSE)</strong>
+              <p id="top20-note">Loading PrimeKG top 20 drugs check...</p>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table data-table-big top20-table">
+                <thead>
+                  <tr>
+                    <th style="width: 60px;">#</th>
+                    <th>Drug Name</th>
+                    <th style="text-align:center;">Side Effects</th>
+                    <th style="text-align:center;">Symptoms</th>
+                    <th style="text-align:center;">Age Quantity</th>
+                    <th style="text-align:center;">Food Balance</th>
+                    <th style="text-align:center;">Overdose</th>
+                    <th style="text-align:center;">Match</th>
+                    <th style="text-align:center;">Result</th>
+                  </tr>
+                </thead>
+                <tbody id="top20-tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="top20-detail-panel" class="top20-detail-panel hidden">
+              <div class="top20-detail-head">
+                <h3 id="top20-detail-title">--</h3>
+                <span class="badge-true" id="top20-detail-status">TRUE</span>
+              </div>
+              <div class="top20-detail-grid">
+                <div class="safety-section">
+                  <div class="safety-section-head"><h3>Side Effects (PrimeKG)</h3></div>
+                  <div class="safety-chip-grid" id="top20-detail-effects"></div>
+                </div>
+                <div class="safety-section">
+                  <div class="safety-section-head"><h3>Symptoms (Linked Indications)</h3></div>
+                  <ul class="top20-sym-list" id="top20-detail-symptoms"></ul>
+                </div>
+                <div class="safety-section">
+                  <div class="safety-section-head"><h3>Age-Based Dosage Guidance (Educational — No Fabricated mg)</h3></div>
+                  <p class="nd-meta"><strong>Child (&lt;18):</strong> <span id="top20-detail-child">--</span></p>
+                  <p class="nd-meta"><strong>Adult (18–64):</strong> <span id="top20-detail-adult">--</span></p>
+                  <p class="nd-meta"><strong>Senior (65+):</strong> <span id="top20-detail-senior">--</span></p>
+                </div>
+                <div class="safety-section">
+                  <div class="safety-section-head"><h3>Food Balance / Diet Guidance</h3></div>
+                  <p class="nd-meta" id="top20-detail-food">--</p>
+                </div>
+                <div class="safety-section">
+                  <div class="safety-section-head"><h3>Overdose Problems &amp; Warning</h3></div>
+                  <p class="nd-meta" id="top20-detail-overdose">--</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive 5-Field TRUE / FALSE Match Checker -->
+            <div class="safety-section top20-checker-box">
+              <div class="safety-section-head">
+                <h3>Verify Match (TRUE / FALSE) Against Dataset</h3>
+                <span class="pill-badge pill-green">CSV: DATA/top20_drugs_safety_dataset.csv</span>
+              </div>
+              <form id="top20-verify-form" class="form-stack" style="gap: 12px;" novalidate>
+                <div class="field-group">
+                  <label for="chk-drug">Select Drug (Top 20)</label>
+                  <select id="chk-drug" class="text-input input-big"></select>
+                </div>
+                <div class="field-group">
+                  <label for="chk-age">Age Group</label>
+                  <select id="chk-age" class="text-input input-big">
+                    <option value="child">Child (&lt;18)</option>
+                    <option value="adult" selected>Adult (18–64)</option>
+                    <option value="senior">Senior (65+)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="chk-effect">Side Effect Keyword (optional)</label>
+                  <input type="text" id="chk-effect" class="text-input" placeholder="e.g., nausea, headache" />
+                </div>
+                <div class="field-group">
+                  <label for="chk-symptom">Symptom Keyword (optional)</label>
+                  <input type="text" id="chk-symptom" class="text-input" placeholder="e.g., fever, pain, anemia" />
+                </div>
+                <div class="field-group">
+                  <label for="chk-food">Food Keyword (optional)</label>
+                  <input type="text" id="chk-food" class="text-input" placeholder="e.g., food, alcohol, dairy" />
+                </div>
+                <div class="field-group">
+                  <label for="chk-overdose">Overdose Keyword (optional)</label>
+                  <input type="text" id="chk-overdose" class="text-input" placeholder="e.g., seizure, bleeding, drowsiness" />
+                </div>
+                <button type="submit" class="btn-primary-cta btn-big">
+                  <span>Check Match (TRUE / FALSE)</span>
+                </button>
+              </form>
+              <div id="top20-verify-output" class="top20-verify-output hidden"></div>
+            </div>
+
+            <button type="button" class="btn-primary-cta btn-big" id="btn-to-xai">
+              <span>Next: Explainable AI (XAI) &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 8 (LAST): EXPLAINABLE AI (XAI) -->
+      <section id="step-xai" class="step-screen hidden" aria-label="Explainable AI">
+        <div class="card big-screen-card top20-card">
+          <div class="card-header header-sky">
+            <span class="header-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6"/><path d="M10 22h4"/>
+                <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>
+              </svg>
+            </span>
+            <h2>Explainable AI (XAI) — <span id="xai-page-drug">--</span></h2>
+            <button type="button" class="btn-back" id="btn-back-to-top20">&larr; Back</button>
+          </div>
+
+          <div class="card-body form-stack">
+            <!-- Select Predicted Disease -->
+            <div class="safety-age-panel">
+              <div class="field-group" style="flex: 1; min-width: 260px;">
+                <label for="xai-disease-select">Select Predicted Disease to Explain</label>
+                <select id="xai-disease-select" class="text-input input-big"></select>
+              </div>
+              <button type="button" class="btn-secondary-report" id="btn-xai-download">
+                <span>Download Research Report</span>
+              </button>
+            </div>
+
+            <!-- 4 Key XAI KPIs -->
+            <div class="gnn-kpi-row">
+              <div class="gnn-kpi kpi-blue">
+                <span>Confidence Score</span>
+                <strong id="xai-kpi-conf">--</strong>
+              </div>
+              <div class="gnn-kpi kpi-green">
+                <span>Uncertainty</span>
+                <strong id="xai-kpi-unc">--</strong>
+              </div>
+              <div class="gnn-kpi kpi-amber">
+                <span>Novelty Status</span>
+                <strong id="xai-kpi-novelty" style="font-size: 18px;">--</strong>
+              </div>
+              <div class="gnn-kpi kpi-red" style="background:#f3e8ff;color:#6b21a8;border-color:#d8b4fe;">
+                <span>Priority Score</span>
+                <strong id="xai-kpi-prio">--</strong>
+              </div>
+            </div>
+
+            <!-- Target Diversity Banner -->
+            <div class="diversity-banner hidden" id="xai-page-diversity"></div>
+
+            <!-- Biological Reasoning (Numbered 1..5) -->
+            <div class="safety-section">
+              <div class="safety-section-head">
+                <h3>Why This Drug Matches This Disease</h3>
+                <span class="pill-badge pill-green" id="xai-page-agree">--</span>
+              </div>
+              <ol class="xai-numbered-list" id="xai-page-reasons"></ol>
+            </div>
+
+            <!-- Counterfactual Sensitivity -->
+            <div class="safety-section">
+              <div class="safety-section-head">
+                <h3>Counterfactual Sensitivity (What Changes the Prediction?)</h3>
+                <span class="nd-meta">Real RandomForest feature-perturbation</span>
+              </div>
+              <p class="xai-cf-summary" id="xai-page-cf-summary">Select a predicted disease to compute counterfactual sensitivity.</p>
+              <div class="xai-cf-bars" id="xai-page-cf-bars" style="margin-top: 12px;"></div>
+            </div>
+
+            <!-- Global Model Feature Importances -->
+            <div class="safety-section">
+              <div class="safety-section-head">
+                <h3>Global Model Feature Importances (PrimeKG Signals)</h3>
+                <span class="nd-meta">Actual trained RandomForest weights</span>
+              </div>
+              <div class="xai-cf-bars" id="xai-page-features"></div>
+            </div>
+
+            <!-- Shared Targets & Pathways -->
+            <div class="safety-section">
+              <div class="safety-section-head"><h3>Shared Target Proteins / Genes</h3></div>
+              <div class="safety-chip-grid" id="xai-page-proteins"></div>
+            </div>
+
+            <div class="safety-section">
+              <div class="safety-section-head"><h3>Supporting Biological Pathways</h3></div>
+              <div class="safety-chip-grid" id="xai-page-pathways"></div>
+            </div>
+
+            <button type="button" class="btn-primary-cta btn-big" id="btn-new-search">
+              <span>Search Another Drug</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js?v=16"></script>
+</body>
+</html>
